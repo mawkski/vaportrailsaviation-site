@@ -78,13 +78,19 @@ section{padding:140px 0}
 .contact .split{align-items:start}
 .cinfo dl{display:grid;gap:30px}.cinfo dt{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
 .cinfo dd{font-family:"Cormorant Garamond",serif;font-size:28px;color:#eceef1}.cinfo dd a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
-form{display:grid;gap:22px}
+form{display:grid;gap:22px;position:relative}
 input,textarea,select{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(200,204,210,.3);padding:14px 2px;color:#eceef1;font:inherit;font-size:16px;outline:none;transition:.3s}
 select option{background:#111}
 input:focus,textarea:focus,select:focus{border-color:#e3e5e8}
 textarea{min-height:110px;resize:vertical}
 form .btn{background:none;cursor:pointer;justify-self:start;margin-top:10px}
+form .btn:disabled{opacity:.45;cursor:wait}
 .note{font-size:12px;color:var(--dim)}
+.form-status{min-height:1.4em}
+.form-status.ok{color:#d9dce0}
+.form-status.err{color:#e8b4b4}
+.form-fallback a{text-decoration:underline;text-underline-offset:3px}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 footer{border-top:1px solid var(--line);padding:46px 0;font-size:12px;color:var(--dim);letter-spacing:.06em}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer details summary{cursor:pointer}footer details p{margin-top:10px;max-width:760px;line-height:1.6}
@@ -185,12 +191,15 @@ footer a{text-decoration:underline;text-underline-offset:3px}footer .wrap{align-
    <div><dt data-i18n="contact.location">Location</dt><dd data-i18n="contact.place">Palm Beach, Florida</dd></div>
   </dl>
  </div>
- <form class="rv" onsubmit="return window.vtaSubmit(event)">
-  <input name="n" data-i18n-placeholder="form.name" placeholder="Name" required><input name="e" class="ltr" dir="ltr" type="email" data-i18n-placeholder="form.email" placeholder="Email" required><input name="p" class="ltr" dir="ltr" data-i18n-placeholder="form.phone" placeholder="Phone">
-  <select name="s"><option data-i18n="s1.h">Aircraft Management</option><option data-i18n="s2.h">Maintenance Oversight</option><option data-i18n="s3.h">Acquisitions &amp; Sales</option><option data-i18n="s4.h">Crew &amp; Charter Coordination</option><option data-i18n="form.other">Other</option></select>
-  <textarea name="m" data-i18n-placeholder="form.help" placeholder="How can we help?"></textarea>
+ <form class="rv" id="inquiry-form" onsubmit="return window.vtaSubmit(event)">
+  <input name="name" data-i18n-placeholder="form.name" placeholder="Name" required maxlength="120" autocomplete="name"><input name="company" data-i18n-placeholder="form.company" placeholder="Company" maxlength="160" autocomplete="organization"><input name="email" class="ltr" dir="ltr" type="email" data-i18n-placeholder="form.email" placeholder="Email" required maxlength="254" autocomplete="email"><input name="phone" class="ltr" dir="ltr" data-i18n-placeholder="form.phone" placeholder="Phone" maxlength="40" autocomplete="tel">
+  <select name="inquiryType" required><option value="aircraft_management" data-i18n="s1.h">Aircraft Management</option><option value="maintenance_oversight" data-i18n="s2.h">Maintenance Oversight</option><option value="acquisitions_sales" data-i18n="s3.h">Acquisitions &amp; Sales</option><option value="crew_charter" data-i18n="s4.h">Crew &amp; Charter Coordination</option><option value="charter" data-i18n="form.charter">Charter</option><option value="contract_flying" data-i18n="form.contract">Contract Flying</option><option value="other" data-i18n="form.other">Other</option></select>
+  <textarea name="message" data-i18n-placeholder="form.help" placeholder="How can we help?" required maxlength="5000"></textarea>
+  <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
   <button class="btn" type="submit" data-i18n="form.send">Send Inquiry</button>
-  <p class="note" data-i18n="form.note">Opens your email app with your message addressed to info@vaportrailsaviation.com.</p>
+  <p class="note form-status" id="form-status" role="status" aria-live="polite"></p>
+  <p class="note" data-i18n="form.note">Your inquiry is sent directly to Vapor Trails Aviation.</p>
+  <p class="note form-fallback"><span data-i18n="form.fallback">If the form is unavailable, email</span> <a class="ltr" dir="ltr" href="mailto:info@vaportrailsaviation.com">info@vaportrailsaviation.com</a>.</p>
  </form>
 </div></section>
 

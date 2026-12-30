@@ -888,16 +888,16 @@
     "ja": "問い合わせを送る"
   },
   "form.note": {
-    "en": "Opens your email app with your message addressed to info@vaportrailsaviation.com.",
-    "es": "Abre su aplicación de correo con el mensaje dirigido a info@vaportrailsaviation.com.",
-    "pt": "Abre o seu aplicativo de e-mail com a mensagem endereçada a info@vaportrailsaviation.com.",
-    "fr": "Ouvre votre messagerie avec le message adressé à info@vaportrailsaviation.com.",
-    "de": "Öffnet Ihr E-Mail-Programm mit der Nachricht an info@vaportrailsaviation.com.",
-    "it": "Apre l'applicazione di posta con il messaggio indirizzato a info@vaportrailsaviation.com.",
-    "ru": "Откроется почтовая программа с письмом на info@vaportrailsaviation.com.",
-    "ar": "يفتح تطبيق البريد والرسالة موجّهة إلى ⁦info@vaportrailsaviation.com⁩.",
-    "zh": "将打开您的邮件应用，并把邮件发送至 info@vaportrailsaviation.com。",
-    "ja": "メールアプリが開き、info@vaportrailsaviation.com 宛のメッセージが作成されます。"
+    "en": "Your inquiry is sent directly to Vapor Trails Aviation.",
+    "es": "Su consulta se envía directamente a Vapor Trails Aviation.",
+    "pt": "A sua consulta é enviada diretamente à Vapor Trails Aviation.",
+    "fr": "Votre demande est envoyée directement à Vapor Trails Aviation.",
+    "de": "Ihre Anfrage wird direkt an Vapor Trails Aviation gesendet.",
+    "it": "La sua richiesta viene inviata direttamente a Vapor Trails Aviation.",
+    "ru": "Ваш запрос отправляется напрямую в Vapor Trails Aviation.",
+    "ar": "يُرسل استفساركم مباشرة إلى Vapor Trails Aviation.",
+    "zh": "您的咨询将直接发送至 Vapor Trails Aviation。",
+    "ja": "お問い合わせは Vapor Trails Aviation に直接送信されます。"
   },
   "form.subject": {
     "en": "Inquiry",
@@ -922,5 +922,89 @@
     "ar": "Vapor Trails Aviation على X (يفتح في علامة تبويب جديدة)",
     "zh": "Vapor Trails Aviation 的 X（在新标签页中打开）",
     "ja": "X の Vapor Trails Aviation（新しいタブで開きます）"
+  },
+  "form.company": {
+    "en": "Company",
+    "es": "Empresa",
+    "pt": "Empresa",
+    "fr": "Société",
+    "de": "Unternehmen",
+    "it": "Azienda",
+    "ru": "Компания",
+    "ar": "الشركة",
+    "zh": "公司",
+    "ja": "会社名"
+  },
+  "form.charter": {
+    "en": "Charter",
+    "es": "Charter",
+    "pt": "Charter",
+    "fr": "Affrètement",
+    "de": "Charter",
+    "it": "Charter",
+    "ru": "Чартер",
+    "ar": "تشارتر",
+    "zh": "包机",
+    "ja": "チャーター"
+  },
+  "form.contract": {
+    "en": "Contract Flying",
+    "es": "Vuelo por contrato",
+    "pt": "Voo por contrato",
+    "fr": "Vol sous contrat",
+    "de": "Vertragsfliegen",
+    "it": "Volo a contratto",
+    "ru": "Полёты по контракту",
+    "ar": "طيران تعاقدي",
+    "zh": "合同飞行",
+    "ja": "契約飛行"
+  },
+  "form.sending": {
+    "en": "Sending…",
+    "es": "Enviando…",
+    "pt": "Enviando…",
+    "fr": "Envoi…",
+    "de": "Wird gesendet…",
+    "it": "Invio…",
+    "ru": "Отправка…",
+    "ar": "جارٍ الإرسال…",
+    "zh": "正在发送…",
+    "ja": "送信中…"
+  },
+  "form.success": {
+    "en": "Thank you. Your inquiry has been received.",
+    "es": "Gracias. Hemos recibido su consulta.",
+    "pt": "Obrigado. Recebemos a sua consulta.",
+    "fr": "Merci. Votre demande a bien été reçue.",
+    "de": "Vielen Dank. Ihre Anfrage ist eingegangen.",
+    "it": "Grazie. Abbiamo ricevuto la sua richiesta.",
+    "ru": "Спасибо. Ваш запрос получен.",
+    "ar": "شكرًا لكم. تم استلام استفساركم.",
+    "zh": "谢谢。我们已收到您的咨询。",
+    "ja": "ありがとうございます。お問い合わせを受け付けました。"
+  },
+  "form.error": {
+    "en": "We could not send your inquiry. Please try again or email us directly.",
+    "es": "No pudimos enviar su consulta. Inténtelo de nuevo o escríbanos directamente.",
+    "pt": "Não foi possível enviar a sua consulta. Tente novamente ou envie-nos um e-mail.",
+    "fr": "Nous n'avons pas pu envoyer votre demande. Réessayez ou écrivez-nous directement.",
+    "de": "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt.",
+    "it": "Non è stato possibile inviare la richiesta. Riprovi o ci scriva direttamente.",
+    "ru": "Не удалось отправить запрос. Попробуйте ещё раз или напишите нам напрямую.",
+    "ar": "تعذّر إرسال استفساركم. حاولوا مرة أخرى أو راسلونا مباشرة.",
+    "zh": "未能发送您的咨询。请重试，或直接给我们发送邮件。",
+    "ja": "お問い合わせを送信できませんでした。再度お試しいただくか、直接メールでご連絡ください。"
+  },
+  "form.fallback": {
+    "en": "If the form is unavailable, email",
+    "es": "Si el formulario no está disponible, escriba a",
+    "pt": "Se o formulário estiver indisponível, envie um e-mail para",
+    "fr": "Si le formulaire est indisponible, écrivez à",
+    "de": "Wenn das Formular nicht verfügbar ist, schreiben Sie an",
+    "it": "Se il modulo non è disponibile, scriva a",
+    "ru": "Если форма недоступна, напишите на",
+    "ar": "إذا تعذّر استخدام النموذج، راسلونا على",
+    "zh": "如果表单无法使用，请发送邮件至",
+    "ja": "フォームが使えない場合は、次の宛先へメールしてください"
   }
 }
