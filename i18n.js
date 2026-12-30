@@ -127,6 +127,8 @@
         var v = tr(id, el.getAttribute("data-i18n"));
         if (v != null) el.textContent = v;
       });
+      var statusEl = document.getElementById("form-status");
+      if (statusEl && !statusEl.getAttribute("data-i18n")) statusEl.textContent = "";
       document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
         var v = tr(id, el.getAttribute("data-i18n-placeholder"));
         if (v != null) el.setAttribute("placeholder", v);
@@ -239,11 +241,62 @@
   var burger = document.querySelector(".burger");
   if (burger) burger.addEventListener("click", function () { setOpen(false); });
 
+  var INQUIRY_ENDPOINT = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+    ? "http://127.0.0.1:4311/api/inquiries"
+    : "https://inquiry-api.example.invalid/api/inquiries";
+  function setStatus(kind, key, fallback) {
+    var el = document.getElementById("form-status");
+    if (!el) return;
+    el.className = "note form-status" + (kind ? " " + kind : "");
+    el.setAttribute("data-i18n", key);
+    el.textContent = tr(current, key) || fallback;
+  }
+  var inquiryForm = document.getElementById("inquiry-form");
+  if (inquiryForm) {
+    inquiryForm.addEventListener("input", function () {
+      var el = document.getElementById("form-status");
+      if (!el || !el.getAttribute("data-i18n") || el.getAttribute("data-i18n") === "form.sending") return;
+      el.className = "note form-status";
+      el.removeAttribute("data-i18n");
+      el.textContent = "";
+    });
+  }
   window.vtaSubmit = function (e) {
     e.preventDefault();
     var f = e.target;
-    var label = tr(current, "form.subject") || "Inquiry";
-    location.href = "mailto:info@vaportrailsaviation.com?subject=" + encodeURIComponent(label + ": " + f.s.value + " (" + f.n.value + ")") + "&body=" + encodeURIComponent(f.m.value + "\n\n" + f.n.value + "\n" + f.e.value + "\n" + f.p.value);
+    var btn = f.querySelector('button[type="submit"]');
+    var payload = {
+      name: (f.name.value || "").trim(),
+      company: (f.company.value || "").trim(),
+      email: (f.email.value || "").trim(),
+      phone: (f.phone.value || "").trim(),
+      inquiryType: f.inquiryType.value,
+      message: (f.message.value || "").trim(),
+      website: (f.website && f.website.value) || ""
+    };
+    if (!payload.name || !payload.email || !payload.message) {
+      setStatus("err", "form.error", "We could not send your inquiry. Please try again or email us directly.");
+      return false;
+    }
+    if (btn) btn.disabled = true;
+    setStatus("", "form.sending", "Sending…");
+    fetch(INQUIRY_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().then(function (data) { return { ok: r.ok && data && data.ok, status: r.status }; }).catch(function () {
+        return { ok: r.ok, status: r.status };
+      });
+    }).then(function (result) {
+      if (!result.ok) throw new Error("send");
+      f.reset();
+      setStatus("ok", "form.success", "Thank you. Your inquiry has been received.");
+    }).catch(function () {
+      setStatus("err", "form.error", "We could not send your inquiry. Please try again or email us directly.");
+    }).then(function () {
+      if (btn) btn.disabled = false;
+    });
     return false;
   };
 
