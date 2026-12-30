@@ -243,7 +243,7 @@
 
   var INQUIRY_ENDPOINT = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
     ? "http://127.0.0.1:4311/api/inquiries"
-    : "https://inquiry-api.example.invalid/api/inquiries";
+    : "https://vta-inquiries.apps.grok.bot/api/inquiries";
   function setStatus(kind, key, fallback) {
     var el = document.getElementById("form-status");
     if (!el) return;

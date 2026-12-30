@@ -24,7 +24,11 @@ export function inquiryTypeLabel(value: string): string {
 }
 
 export async function loadInquiries(): Promise<{ inquiries: Inquiry[]; error: string | null }> {
-  const base = (process.env.INQUIRY_API_URL?.trim() || "http://127.0.0.1:4311").replace(/\/$/, "");
+  const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
+  const base = (
+    process.env.INQUIRY_API_URL?.trim() ||
+    (published ? "https://vta-inquiries.apps.grok.bot" : "http://127.0.0.1:4311")
+  ).replace(/\/$/, "");
   const secret = process.env.INQUIRY_READ_SECRET?.trim() ?? "";
   if (!secret) return { inquiries: [], error: "Could not load inquiries." };
   try {
