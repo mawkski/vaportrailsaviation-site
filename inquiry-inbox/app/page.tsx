@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { getIdentity } from "../cursor/identity";
+import { canViewInbox } from "../src/lib/access";
 import { inquiryTypeLabel, loadInquiries } from "../src/lib/inquiries";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +13,16 @@ export default async function InboxPage() {
         <p style={eyebrowStyle}>Vapor Trails Aviation</p>
         <h1 style={titleStyle}>Inbox</h1>
         <p>Sign in with Grok Bot to view inquiries.</p>
+      </main>
+    );
+  }
+
+  if (!canViewInbox(identity)) {
+    return (
+      <main style={mainStyle}>
+        <p style={eyebrowStyle}>Vapor Trails Aviation</p>
+        <h1 style={titleStyle}>Inbox</h1>
+        <p>This inbox is only for the owner.</p>
       </main>
     );
   }
